@@ -1,4 +1,4 @@
-FROM rust:1.91.0-bookworm AS builder
+FROM rust:1.95.0-bookworm AS builder
 
 ARG PORTABLE
 ARG PROFILE=release
@@ -11,7 +11,7 @@ WORKDIR /src
 
 RUN apt-get update && apt-get install -y cmake clang libclang-dev
 
-ARG TAG="v8.3.3"
+ARG TAG="v9.0.0"
 RUN git fetch && git checkout $TAG
 RUN make
 
